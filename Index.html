@@ -1,0 +1,1371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Preetam M B | Calculus Portfolio</title>
+
+<style>
+:root {
+ --bg:#071426;
+ --bg2:#0b1d35;
+ --panel:rgba(16,39,68,.78);
+ --ink:#edf6ff;
+ --muted:#a9bdd5;
+ --blue:#65aaff;
+ --cyan:#55e1e4;
+ --line:rgba(145,190,235,.18);
+}
+
+* {box-sizing:border-box;}
+
+html {
+ scroll-behavior:smooth;
+ scroll-padding-top:88px;
+}
+
+body {
+ margin:0;
+ background:
+ radial-gradient(ellipse at 78% 5%,#174879 0,transparent 28%),
+ radial-gradient(ellipse at 4% 48%,#102e4b 0,transparent 26%),
+ var(--bg);
+ color:var(--ink);
+ font-family:Inter,Arial,sans-serif;
+ line-height:1.7;
+}
+
+a {
+ color:inherit;
+ text-decoration:none;
+}
+
+.topbar {
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(5,15,29,.9);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+
+.nav {
+ max-width:1200px;
+ margin:auto;
+ min-height:72px;
+ padding:0 25px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.logo {
+ font-weight:900;
+ letter-spacing:.13em;
+ white-space:nowrap;
+}
+
+.logo b {color:var(--cyan);}
+
+.navlinks {
+ display:flex;
+ gap:19px;
+ overflow-x:auto;
+}
+
+.navlinks a {
+ font-size:.78rem;
+ color:#b9cbe0;
+ white-space:nowrap;
+ padding:25px 0;
+ border-bottom:2px solid transparent;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+ color:white;
+ border-color:var(--cyan);
+}
+
+.menu {
+ display:none;
+ background:transparent;
+ border:1px solid var(--line);
+ color:white;
+ border-radius:9px;
+ padding:7px 11px;
+}
+
+.wrap {
+ max-width:1120px;
+ width:calc(100% - 42px);
+ margin:auto;
+}
+
+.hero {
+ min-height:610px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ padding:90px 0;
+}
+
+.hero-content {
+ position:relative;
+ z-index:1;
+ max-width:850px;
+}
+
+.eyebrow,.chapter-no {
+ font-size:.75rem;
+ text-transform:uppercase;
+ letter-spacing:.2em;
+ color:var(--cyan);
+ font-weight:800;
+}
+
+.hero h1 {
+ font:clamp(3.5rem,9vw,7.7rem)/.94 Georgia,serif;
+ letter-spacing:-.055em;
+ margin:23px 0;
+}
+
+.hero h1 span {
+ display:block;
+ color:transparent;
+ -webkit-text-stroke:1px #c5e1ff;
+}
+
+.hero p {
+ max-width:650px;
+ color:#c0d1e5;
+ font-size:1.08rem;
+}
+
+.hero-actions {
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:29px;
+}
+
+.btn {
+ display:inline-flex;
+ padding:12px 18px;
+ border-radius:11px;
+ border:1px solid var(--line);
+ background:#112b49;
+ font-size:.88rem;
+ font-weight:750;
+ transition:.2s;
+}
+
+.btn.primary {
+ background:linear-gradient(110deg,#287cdb,#24bfc9);
+ color:#041426;
+ border:0;
+}
+
+.btn:hover {
+ transform:translateY(-2px);
+}
+
+.identity {
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:34px;
+}
+
+.identity span {
+ padding:7px 12px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#0b1f36;
+ color:#c9dbef;
+ font-size:.79rem;
+}
+
+.hero-side {
+ position:absolute;
+ right:4%;
+ top:50%;
+ transform:translateY(-50%);
+ width:260px;
+ height:260px;
+ border:1px solid rgba(100,180,255,.2);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ opacity:.8;
+}
+
+.hero-side:before,
+.hero-side:after {
+ content:"";
+ position:absolute;
+ border:1px solid rgba(100,180,255,.18);
+ border-radius:50%;
+}
+
+.hero-side:before {inset:24px;}
+.hero-side:after {inset:51px;}
+
+.math-symbol {
+ font:5rem Georgia,serif;
+ color:rgba(101,170,255,.72);
+}
+
+section {
+ padding:78px 0;
+ border-top:1px solid rgba(145,190,235,.08);
+}
+
+.section-head {
+ margin-bottom:30px;
+ max-width:760px;
+}
+
+.section-head h2 {
+ font:clamp(2.3rem,5vw,4rem)/1.08 Georgia,serif;
+ margin:8px 0 12px;
+}
+
+.section-head p {
+ color:var(--muted);
+}
+
+.grid,.intro-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+}
+
+.card {
+ background:linear-gradient(145deg,rgba(18,47,80,.82),rgba(10,28,50,.88));
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:23px;
+ box-shadow:0 24px 70px rgba(0,0,0,.2);
+}
+
+.card h3 {margin:3px 0 8px;}
+
+.card p,.card ul {color:var(--muted);}
+
+.card li {padding:2px 0;}
+
+.wide {grid-column:1/-1;}
+
+.label {
+ font-size:.7rem;
+ letter-spacing:.15em;
+ color:var(--cyan);
+ font-weight:850;
+ text-transform:uppercase;
+}
+
+.chapter {position:relative;}
+
+.chapter:before {
+ content:attr(data-mark);
+ position:absolute;
+ right:4%;
+ top:42px;
+ font:clamp(5rem,15vw,12rem) Georgia,serif;
+ color:rgba(101,170,255,.045);
+}
+
+.formula {
+ margin:12px 0;
+ padding:13px 16px;
+ background:#061326;
+ border:1px solid rgba(101,170,255,.2);
+ border-left:3px solid var(--cyan);
+ border-radius:9px;
+ color:#d9f4ff;
+ font:.95rem/1.7 Cambria,serif;
+ overflow-wrap:anywhere;
+}
+
+.outcome {
+ border-left:2px solid var(--cyan);
+ padding-left:14px;
+ margin-top:16px;
+}
+
+table {
+ border-collapse:collapse;
+ width:100%;
+ margin-top:10px;
+ font-size:.9rem;
+}
+
+th,td {
+ text-align:left;
+ padding:10px 12px;
+ border-bottom:1px solid var(--line);
+}
+
+th {color:var(--cyan);}
+td {color:var(--muted);}
+
+.software {
+ display:grid;
+ grid-template-columns:110px 1fr;
+ gap:20px;
+ align-items:center;
+}
+
+.software-icon {
+ width:90px;
+ height:90px;
+ border-radius:22px;
+ display:grid;
+ place-items:center;
+ font-size:2rem;
+ font-weight:900;
+ color:#061426;
+ background:linear-gradient(140deg,var(--cyan),var(--blue));
+}
+
+footer {
+ padding:28px 0;
+ border-top:1px solid var(--line);
+ color:#91a8c3;
+ font-size:.84rem;
+}
+
+.foot {
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+.backtop {
+ position:fixed;
+ right:20px;
+ bottom:20px;
+ background:#1b6f9b;
+ color:white;
+ border-radius:50%;
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+}
+
+@media(max-width:820px) {
+ .hero-side {right:-80px;opacity:.35;}
+ .nav {
+  padding:12px 18px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+ }
+ .navlinks {
+  order:3;
+  width:100%;
+  gap:18px;
+ }
+ .navlinks a {padding:7px 0;}
+ .menu {display:block;}
+ .grid,.intro-grid {grid-template-columns:1fr;}
+ .wide {grid-column:auto;}
+ .hero {min-height:560px;}
+ .software {grid-template-columns:75px 1fr;}
+ .software-icon {width:65px;height:65px;}
+}
+
+@media(max-width:480px) {
+ .wrap {width:calc(100% - 30px);}
+ .hero h1 {font-size:3.55rem;}
+ .hero {padding:72px 0;}
+ .card {padding:19px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<nav class="nav">
+<a class="logo" href="#home">PREETAM<b>.</b></a>
+<button class="menu" id="menuBtn">☰</button>
+
+<div class="navlinks" id="navlinks">
+<a href="#home">Home</a>
+<a href="#functions">Functions & Graphs</a>
+<a href="#limits">Limits & Derivatives</a>
+<a href="#applications">Applications of Differentiation</a>
+<a href="#integrals">Integrals</a>
+<a href="#integration-apps">Applications of Integration</a>
+</div>
+</nav>
+</div>
+
+<header class="hero wrap" id="home">
+<div class="hero-content">
+
+<div class="eyebrow">Academic Portfolio · Engineering Mathematics</div>
+
+<h1>INTRODUCTION TO
+<span>CALCULUS</span>
+</h1>
+
+<p>
+A collection of mathematical concepts, worked examples and
+practical applications explored throughout my calculus course.
+This portfolio represents my journey from understanding
+functions to applying integration in real-world situations.
+</p>
+
+<div class="hero-actions">
+<a class="btn primary" href="#functions">Explore Chapters ↗</a>
+<a class="btn" href="#profile">Student Profile</a>
+</div>
+
+<div class="identity">
+<span>Preetam M B</span>
+<span>Electronics & Communication Engineering</span>
+<span>Division U</span>
+<span>Roll No. 69</span>
+<span>SRN: 01FE26BEC510</span>
+</div>
+
+</div>
+
+<div class="hero-side">
+<div class="math-symbol">∫</div>
+</div>
+</header>
+
+<section id="profile">
+<div class="wrap">
+
+<div class="section-head">
+<div class="eyebrow">The Learner Behind The Work</div>
+<h2>About This Portfolio</h2>
+<p>
+This portfolio records my learning in calculus and
+the ways mathematical ideas connect with engineering,
+science and everyday situations.
+</p>
+</div>
+
+<div class="intro-grid">
+
+<article class="card">
+<div class="label">Student Profile</div>
+<h3>Preetam M B</h3>
+<p>Electronics and Communication Engineering</p>
+<p>Division U · Roll No. 69</p>
+<p>SRN: 01FE26BEC510</p>
+</article>
+
+<article class="card">
+<div class="label">My Learning Approach</div>
+<h3>Understand the Idea. Apply the Method.</h3>
+<p>
+I focused on understanding the reasoning behind each
+method, practising problems step by step and using
+graphs and mathematical software to understand
+abstract concepts.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="functions" class="chapter" data-mark="01">
+<div class="wrap">
+
+<div class="section-head">
+<div class="chapter-no">Chapter 01</div>
+<h2>Functions and Graphs</h2>
+<p>
+Understanding how inputs and outputs are related,
+and how those relationships can be represented
+and interpreted.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">Core Concept</div>
+<h3>Four Ways to Represent a Function</h3>
+<ul>
+<li><b>Verbally:</b> Describe the relationship in words.</li>
+<li><b>Algebraically:</b> Express it using a formula.</li>
+<li><b>Visually:</b> Represent it through a graph.</li>
+<li><b>Numerically:</b> Show input-output pairs in a table.</li>
+</ul>
+<div class="formula">Taxi fare: C(d) = 50 + 15d</div>
+<p>₹50 is the starting fare and ₹15 is added for each kilometre.</p>
+</article>
+
+<article class="card">
+<div class="label">Domain and Range</div>
+<h3>Understanding Function Values</h3>
+<p>
+The domain contains the allowed input values,
+while the range contains the possible output values.
+</p>
+<div class="formula">
+f(x) = √(x − 2)<br>
+Domain = [2, ∞)<br>
+Range = [0, ∞)
+</div>
+<div class="formula">
+g(x) = 1/(x − 3)<br>
+Domain: x ≠ 3<br>
+Range: y ≠ 0
+</div>
+</article>
+
+<article class="card">
+<div class="label">Symmetry</div>
+<h3>Even and Odd Functions</h3>
+<p>Even functions satisfy:</p>
+<div class="formula">f(−x) = f(x)</div>
+<p>Example: f(x) = x⁴</p>
+<p>Odd functions satisfy:</p>
+<div class="formula">f(−x) = −f(x)</div>
+<p>Example: f(x) = x³</p>
+</article>
+
+<article class="card">
+<div class="label">Transformations</div>
+<h3>Shifting and Reflecting Graphs</h3>
+<ul>
+<li>f(x − h): shifts right.</li>
+<li>f(x + h): shifts left.</li>
+<li>−f(x): reflection across x-axis.</li>
+<li>f(−x): reflection across y-axis.</li>
+<li>af(x): vertical stretching or compression.</li>
+</ul>
+<div class="formula">
+g(x) = −(x − 2)² + 3
+</div>
+<p>Vertex: (2,3). The parabola opens downward.</p>
+</article>
+
+<article class="card">
+<div class="label">Polynomial Functions</div>
+<h3>Quadratic and Cubic Functions</h3>
+<div class="formula">f(x) = ax² + bx + c</div>
+<p>A quadratic function produces a parabola.</p>
+<div class="formula">f(x) = x² − 4x + 3</div>
+<p>Roots: x = 1 and x = 3. Vertex: (2, −1).</p>
+<div class="formula">f(x) = x³ − 3x</div>
+<p>A cubic function can have up to two turning points.</p>
+</article>
+
+<article class="card">
+<div class="label">Other Function Types</div>
+<h3>Exponential and Logarithmic Functions</h3>
+<div class="formula">f(x) = 2ˣ</div>
+<p>Exponential functions describe growth and decay.</p>
+<div class="formula">log₂(8) = 3</div>
+<p>Logarithms reverse exponential operations.</p>
+<p>These functions are useful in modelling growth, population and scientific processes.</p>
+</article>
+
+<article class="card wide">
+<div class="label">Lesson Plan Problem</div>
+<h3>Studying Cancer Rates Using a Polynomial Model</h3>
+<div class="formula">
+L(t) = −0.000054t³ + 0.02917t² + 1.2329t + 8
+</div>
+<p>
+The model describes changes in cancer rates over a period
+beginning in 1940.
+</p>
+<ul>
+<li>Domain considered: [0,70].</li>
+<li>Graphical estimates help identify minimum and maximum values.</li>
+<li>To estimate a rate of 40, solve L(t) = 40 numerically.</li>
+<li>For 2010, substitute t = 70 in the model.</li>
+</ul>
+<p class="outcome">
+<b>Why I selected this problem:</b>
+It demonstrates how polynomial functions can represent
+real-world data and how graphs help interpret trends.
+</p>
+</article>
+
+<article class="card wide">
+<div class="label">What I Learned</div>
+<h3>Connecting Equations With Graphs</h3>
+<p>
+This chapter helped me understand that a function is more
+than just an equation. It represents a relationship that
+can be studied through words, tables and graphs.
+I became more confident in identifying domains and ranges,
+recognising symmetry and understanding transformations.
+The real-world modelling problem also showed me how
+mathematics can help interpret actual data.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="limits" class="chapter" data-mark="02">
+<div class="wrap">
+
+<div class="section-head">
+<div class="chapter-no">Chapter 02</div>
+<h2>Limits and Derivatives</h2>
+<p>
+Exploring how functions behave near particular points
+and how derivatives measure instantaneous change.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">Limits</div>
+<h3>Approaching a Value</h3>
+<p>
+A limit describes the value a function approaches
+as its input approaches a particular number.
+</p>
+<div class="formula">
+lim x→2 x² = 4
+</div>
+</article>
+
+<article class="card">
+<div class="label">Asymptotes</div>
+<h3>Vertical and Horizontal</h3>
+<p>A vertical asymptote is approached near a particular x-value.</p>
+<div class="formula">f(x) = 1/(x − 2)<br>x = 2</div>
+<p>A horizontal asymptote describes behaviour as x approaches infinity.</p>
+<div class="formula">f(x) = 1/x<br>y = 0</div>
+</article>
+
+<article class="card">
+<div class="label">Laws of Limits</div>
+<h3>Basic Limit Properties</h3>
+<ul>
+<li>Sum Law</li>
+<li>Difference Law</li>
+<li>Product Law</li>
+<li>Quotient Law</li>
+<li>Constant Law</li>
+</ul>
+<div class="formula">
+lim x→2 (x² + 3x + 1) = 11
+</div>
+</article>
+
+<article class="card">
+<div class="label">Continuity</div>
+<h3>Continuous Functions</h3>
+<p>
+A function is continuous at a point if its value
+exists and equals its limit at that point.
+</p>
+<div class="formula">
+lim x→a f(x) = f(a)
+</div>
+<p>Discontinuities can be removable, jump or infinite.</p>
+</article>
+
+<article class="card">
+<div class="label">Derivatives</div>
+<h3>Instantaneous Rate of Change</h3>
+<p>
+A derivative represents the slope of a tangent
+and measures how quickly a function changes.
+</p>
+<div class="formula">
+f'(x) = lim h→0
+[f(x+h) − f(x)]/h
+</div>
+<div class="formula">
+f(x) = x²<br>
+f'(x) = 2x<br>
+f'(2) = 4
+</div>
+</article>
+
+<article class="card">
+<div class="label">Rates of Change</div>
+<h3>Average vs Instantaneous</h3>
+<p>Average rate of change is measured over an interval.</p>
+<div class="formula">
+[f(b) − f(a)]/(b − a)
+</div>
+<p>Instantaneous rate is measured at a particular point.</p>
+<div class="formula">f'(a)</div>
+</article>
+
+<article class="card wide">
+<div class="label">Lesson Plan Problem</div>
+<h3>Understanding Revenue Through Derivatives</h3>
+<p>
+Revenue is calculated by multiplying selling price
+by the number of products sold.
+</p>
+<div class="formula">
+R(p) = p f(p)
+</div>
+<p>Using the product rule:</p>
+<div class="formula">
+R'(p) = f(p) + p f'(p)
+</div>
+<p>Given:</p>
+<ul>
+<li>f(50000) = 2500</li>
+<li>f'(50000) = −0.02</li>
+</ul>
+<div class="formula">
+R'(50000) = 2500 + 50000(−0.02)<br>
+R'(50000) = 1500
+</div>
+<p>
+A positive derivative indicates that revenue is increasing
+at the given price.
+</p>
+<p class="outcome">
+<b>Why I selected this problem:</b>
+It shows how differentiation can be used to understand
+the relationship between price, demand and revenue.
+</p>
+</article>
+
+<article class="card wide">
+<div class="label">What I Learned</div>
+<h3>Understanding Change and Continuity</h3>
+<p>
+I developed a better understanding of how limits explain
+the behaviour of functions and how continuity helps
+identify smooth and discontinuous behaviour.
+Learning derivatives made it easier to understand
+instantaneous change, tangent slopes and practical
+applications such as motion and business calculations.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="applications" class="chapter" data-mark="03">
+<div class="wrap">
+
+<div class="section-head">
+<div class="chapter-no">Chapter 03</div>
+<h2>Applications of Differentiation</h2>
+<p>
+Using derivatives to analyse functions, solve optimisation
+problems and calculate changing quantities.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">Related Rates</div>
+<h3>Connected Changing Quantities</h3>
+<p>
+Related rates help determine how one changing quantity
+affects another quantity over time.
+</p>
+<div class="formula">
+A = πr²<br>
+dA/dt = 2πr(dr/dt)
+</div>
+</article>
+
+<article class="card">
+<div class="label">Maximum and Minimum</div>
+<h3>Finding Extreme Values</h3>
+<ul>
+<li>Local maximum</li>
+<li>Local minimum</li>
+<li>Global maximum</li>
+<li>Global minimum</li>
+</ul>
+<div class="formula">f(x) = x²</div>
+<p>The minimum occurs at x = 0.</p>
+</article>
+
+<article class="card">
+<div class="label">First Derivative Test</div>
+<h3>Checking Sign Changes</h3>
+<p>
+The first derivative test identifies local maxima
+and minima by checking whether the derivative
+changes sign around a critical point.
+</p>
+<div class="formula">
+f(x) = x²<br>
+f'(x) = 2x
+</div>
+<p>At x = 0, the derivative changes from negative to positive.</p>
+</article>
+
+<article class="card">
+<div class="label">Second Derivative Test</div>
+<h3>Concavity and Extreme Values</h3>
+<ul>
+<li>f''(x) greater than 0: local minimum.</li>
+<li>f''(x) less than 0: local maximum.</li>
+<li>f''(x) equal to 0: inconclusive.</li>
+</ul>
+<div class="formula">
+f(x) = x²<br>
+f''(x) = 2
+</div>
+</article>
+
+<article class="card">
+<div class="label">Optimization</div>
+<h3>Finding the Best Possible Result</h3>
+<p>
+Optimization involves finding maximum or minimum
+values under given conditions.
+</p>
+<p>
+It is useful in engineering design, cost reduction,
+efficiency improvement and resource utilisation.
+</p>
+</article>
+
+<article class="card">
+<div class="label">L'Hospital's Rule</div>
+<h3>Evaluating Indeterminate Limits</h3>
+<p>
+This rule helps evaluate limits that produce
+forms such as 0/0 or infinity/infinity.
+</p>
+<div class="formula">
+lim x→0 sin(x)/x<br>
+= lim x→0 cos(x)/1<br>
+= 1
+</div>
+</article>
+
+<article class="card">
+<div class="label">Bisection Method</div>
+<h3>Numerical Root Finding</h3>
+<p>
+The Bisection Method repeatedly divides an interval
+into two halves and selects the interval containing
+the required root.
+</p>
+<div class="formula">f(x) = x² − 4</div>
+<p>Root in [1,3] = 2.</p>
+</article>
+
+<article class="card">
+<div class="label">Newton-Raphson Method</div>
+<h3>Improving Root Estimates</h3>
+<div class="formula">
+xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)
+</div>
+<p>
+For f(x) = x² − 2, starting with x₀ = 1.5,
+the first estimate is approximately 1.4167.
+</p>
+</article>
+
+<article class="card wide">
+<div class="label">Lesson Plan Problem</div>
+<h3>Rate of Change of Distance Between an Airplane and an Observer</h3>
+<p>Given:</p>
+<ul>
+<li>Airplane altitude = 4000 ft</li>
+<li>Horizontal distance = 3000 ft</li>
+<li>Horizontal speed = 600 ft/sec</li>
+</ul>
+<div class="formula">
+s² = x² + 4000²
+</div>
+<p>Differentiating with respect to time:</p>
+<div class="formula">
+2s(ds/dt) = 2x(dx/dt)
+</div>
+<p>At x = 3000 ft:</p>
+<div class="formula">
+s = √(3000² + 4000²) = 5000 ft
+</div>
+<div class="formula">
+ds/dt = (3000/5000) × 600<br>
+ds/dt = 360 ft/sec
+</div>
+<p class="outcome">
+<b>Why I selected this problem:</b>
+It connects differentiation with motion and demonstrates
+how related rates can be used to analyse changing distances.
+</p>
+</article>
+
+<article class="card wide">
+<div class="label">What I Learned</div>
+<h3>Using Derivatives to Solve Problems</h3>
+<p>
+This chapter helped me understand that derivatives
+can be used for much more than finding slopes.
+I learned how to identify extreme values, analyse
+the behaviour of functions and solve optimisation
+and related-rate problems. Numerical techniques
+also helped me understand how computers approximate
+solutions when exact methods become difficult.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="integrals" class="chapter" data-mark="04">
+<div class="wrap">
+
+<div class="section-head">
+<div class="chapter-no">Chapter 04</div>
+<h2>Integrals</h2>
+<p>
+Understanding accumulation, estimating areas and
+evaluating definite integrals.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">Area Approximation</div>
+<h3>Riemann Sums</h3>
+<p>
+The area under a curve can be estimated by adding
+the areas of several small rectangles.
+</p>
+<div class="formula">
+Δx = (b − a)/n<br>
+Rₙ = Σ f(xᵢ) Δx
+</div>
+<p>
+For f(x) = x on [0,2] using four right-endpoint
+rectangles, the estimate is 2.5 square units.
+</p>
+</article>
+
+<article class="card">
+<div class="label">Basic Integration</div>
+<h3>Antiderivatives</h3>
+<p>Integration is the reverse process of differentiation.</p>
+<div class="formula">
+∫xⁿ dx = xⁿ⁺¹/(n+1) + C
+</div>
+<div class="formula">
+∫x² dx = x³/3 + C
+</div>
+</article>
+
+<article class="card">
+<div class="label">Properties</div>
+<h3>Integration Rules</h3>
+<div class="formula">
+∫[f(x)+g(x)]dx<br>
+= ∫f(x)dx + ∫g(x)dx
+</div>
+<div class="formula">
+∫(2x + 3)dx = x² + 3x + C
+</div>
+</article>
+
+<article class="card">
+<div class="label">Definite Integrals</div>
+<h3>Accumulation Over an Interval</h3>
+<div class="formula">
+∫₀² x dx<br>
+= [x²/2]₀²<br>
+= 2
+</div>
+<p>
+The Fundamental Theorem of Calculus connects
+differentiation and integration.
+</p>
+</article>
+
+<article class="card">
+<div class="label">Integration Techniques</div>
+<h3>Different Methods</h3>
+<ul>
+<li>Substitution method</li>
+<li>Integration by parts</li>
+<li>Partial fractions</li>
+</ul>
+<div class="formula">
+∫u dv = uv − ∫v du
+</div>
+</article>
+
+<article class="card">
+<div class="label">Numerical Integration</div>
+<h3>Trapezoidal and Simpson's Rules</h3>
+<p>
+The Trapezoidal Rule estimates areas using trapezoids,
+while Simpson's Rule uses parabolic approximations.
+</p>
+<div class="formula">
+Trapezoidal:<br>
+h/2 [y₀ + yₙ + 2Σyᵢ]
+</div>
+<div class="formula">
+Simpson's 1/3:<br>
+h/3 [y₀ + yₙ + 4Σyodd + 2Σyeven]
+</div>
+</article>
+
+<article class="card wide">
+<div class="label">Lesson Plan Problem</div>
+<h3>Calculating Work Done by a Variable Force</h3>
+<p>
+Force values are given at equal intervals from
+0 metres to 18 metres.
+</p>
+
+<table>
+<tr>
+<th>Distance (m)</th>
+<th>0</th><th>3</th><th>6</th><th>9</th>
+<th>12</th><th>15</th><th>18</th>
+</tr>
+<tr>
+<td>Force (N)</td>
+<td>9.8</td><td>9.1</td><td>8.5</td><td>8.0</td>
+<td>7.7</td><td>7.5</td><td>7.4</td>
+</tr>
+</table>
+
+<div class="formula">
+h = (18 − 0)/6 = 3
+</div>
+
+<div class="formula">
+W ≈ (h/3)[9.8 + 7.4
++ 4(9.1 + 8.0 + 7.5)
++ 2(8.5 + 7.7)]
+</div>
+
+<div class="formula">W ≈ 148 Joules</div>
+
+<p class="outcome">
+<b>Why I selected this problem:</b>
+It demonstrates how numerical integration can
+estimate work when force values are available
+through measurements.
+</p>
+</article>
+
+<article class="card wide">
+<div class="label">What I Learned</div>
+<h3>Understanding Accumulation</h3>
+<p>
+This chapter helped me connect the idea of area
+under a curve with the mathematical process
+of integration. I practised choosing suitable
+integration techniques and using numerical methods
+to estimate quantities. The work calculation
+demonstrated how integration combines small
+contributions into a meaningful total.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="integration-apps" class="chapter" data-mark="05">
+<div class="wrap">
+
+<div class="section-head">
+<div class="chapter-no">Chapter 05</div>
+<h2>Applications of Integration</h2>
+<p>
+Applying integration to calculate areas, curve lengths,
+surface areas and volumes of solids.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="label">Area</div>
+<h3>Area Between Curves</h3>
+<p>
+The area between two curves is calculated by
+subtracting the lower function from the upper function.
+</p>
+<div class="formula">
+A = ∫ₐᵇ [upper − lower] dx
+</div>
+<div class="formula">
+A = ∫₀¹ (x − x²)dx<br>
+A = 1/6 square unit
+</div>
+</article>
+
+<article class="card">
+<div class="label">Arc Length</div>
+<h3>Measuring Curved Paths</h3>
+<p>
+Arc length measures the distance travelled along
+a curve rather than the straight-line distance.
+</p>
+<div class="formula">
+L = ∫ₐᵇ √[1+(dy/dx)²] dx
+</div>
+<p>
+For y = (2/3)x^(3/2), from 0 to 3,
+the length is 14/3 units.
+</p>
+</article>
+
+<article class="card">
+<div class="label">Surface Area</div>
+<h3>Surfaces of Revolution</h3>
+<p>
+Rotating a curve around an axis creates a surface.
+Integration helps calculate its total area.
+</p>
+<div class="formula">
+About x-axis: S = ∫2πy ds
+</div>
+<div class="formula">
+About y-axis: S = ∫2πx ds
+</div>
+</article>
+
+<article class="card">
+<div class="label">Volume</div>
+<h3>Solids of Revolution</h3>
+<p>
+A region rotated around an axis forms a solid
+whose volume can be calculated using discs,
+washers or cylindrical shells.
+</p>
+<div class="formula">
+Disc: V = π∫y² dx
+</div>
+<div class="formula">
+Washer: V = π∫(R² − r²)dx
+</div>
+<div class="formula">
+Shell: V = 2π∫xy dx
+</div>
+</article>
+
+<article class="card wide">
+<div class="label">Lesson Plan Problem</div>
+<h3>Calculating the Length of a Parabolic Path</h3>
+
+<p>The path is represented by:</p>
+
+<div class="formula">
+y = 180 − x²/45
+</div>
+
+<p>At ground level, y = 0:</p>
+
+<div class="formula">
+0 = 180 − x²/45<br>
+x = 90 m
+</div>
+
+<p>Differentiating:</p>
+
+<div class="formula">
+dy/dx = −2x/45
+</div>
+
+<p>Using the arc-length formula:</p>
+
+<div class="formula">
+L = ∫₀⁹⁰ √[1 + (−2x/45)²] dx
+</div>
+
+<div class="formula">
+L ≈ 209.11 m
+</div>
+
+<p class="outcome">
+<b>Why I selected this problem:</b>
+It demonstrates how integration can measure the
+actual length of a curved path and connects
+calculus with motion and geometry.
+</p>
+</article>
+
+<article class="card wide">
+<div class="label">What I Learned</div>
+<h3>Applying Calculus to Geometry</h3>
+<p>
+I learned how integration can be adapted to solve
+different geometric problems. By selecting suitable
+elements such as strips, short arcs and discs,
+I can develop integrals to calculate different
+quantities. These concepts also helped me understand
+how calculus contributes to engineering design,
+material estimation and physical measurements.
+</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+
+<div class="section-head">
+<div class="eyebrow">Tools That Supported My Learning</div>
+<h2>Mathematical Software</h2>
+<p>
+Digital tools helped me visualise mathematical
+concepts and connect equations with graphs.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card software">
+<div class="software-icon">G</div>
+<div>
+<h3>GeoGebra</h3>
+<p>
+GeoGebra helped me plot functions, explore graphs
+and observe how changing parameters affects a curve.
+Its interactive sliders and geometry tools made
+abstract mathematical concepts easier to understand.
+</p>
+<a class="btn" href="https://www.geogebra.org/" target="_blank">
+Explore GeoGebra ↗
+</a>
+</div>
+</article>
+
+<article class="card software">
+<div class="software-icon">M</div>
+<div>
+<h3>MATLAB</h3>
+<p>
+MATLAB introduced me to numerical computing and
+a structured approach to solving mathematical
+problems. Its programming and plotting features
+helped me understand numerical methods and
+engineering calculations.
+</p>
+<a class="btn" href="https://www.mathworks.com/products/matlab.html" target="_blank">
+Explore MATLAB ↗
+</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+
+<div class="section-head">
+<div class="eyebrow">Final Reflection</div>
+<h2>My Calculus Takeaway</h2>
+</div>
+
+<article class="card">
+<p>
+Working through these five chapters gave me a clearer
+picture of how different parts of calculus connect.
+Functions describe relationships, limits and derivatives
+explain behaviour and change, while integrals help
+measure accumulated quantities.
+
+I also learned that graphs, numerical methods and
+mathematical software are valuable tools for supporting
+analytical calculations. Most importantly, this course
+encouraged me to approach engineering problems with
+patience, logical thinking and a willingness to verify
+whether my results make sense.
+</p>
+</article>
+
+</div>
+</section>
+
+<footer>
+<div class="wrap foot">
+<span>© 2026 · Preetam M B</span>
+<span>Electronics & Communication Engineering</span>
+<span>Division U · Roll No. 69</span>
+</div>
+</footer>
+
+<a class="backtop" href="#home">↑</a>
+
+<script>
+const links = [...document.querySelectorAll('.navlinks a')];
+
+const menuBtn = document.getElementById('menuBtn');
+
+menuBtn.addEventListener('click', () => {
+ document.getElementById('navlinks').classList.toggle('show');
+});
+
+const style = document.createElement('style');
+
+style.textContent = `
+@media(max-width:820px) {
+ .navlinks {display:none;}
+ .navlinks.show {
+  display:flex;
+  flex-wrap:wrap;
+ }
+}
+`;
+
+document.head.appendChild(style);
+
+links.forEach(a => {
+ a.addEventListener('click', () => {
+  document.getElementById('navlinks').classList.remove('show');
+ });
+});
+
+const sections = links
+.map(a => document.querySelector(a.getAttribute('href')))
+.filter(Boolean);
+
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting) {
+   links.forEach(a => {
+    a.classList.toggle(
+     'active',
+     a.getAttribute('href') === '#' + entry.target.id
+    );
+   });
+  }
+ });
+}, {
+ rootMargin:'-25% 0px -65% 0px'
+});
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
